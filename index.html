@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RHEA MAE</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:radial-gradient(circle at top,#1a2a6c,#0f2027);
+  color:white;
+}
+
+/* responsive card */
+.container{
+  width:min(95%,500px);
+  max-height:90vh;
+  padding:clamp(20px,4vw,40px);
+  border-radius:24px;
+  text-align:center;
+  backdrop-filter:blur(18px);
+  background:rgba(255,255,255,0.08);
+  box-shadow:0 10px 35px rgba(0,0,0,0.4);
+  animation:fadeIn 1.2s ease;
+  overflow:hidden;
+}
+
+h1{
+  font-size:clamp(1.7rem,4vw,2.5rem);
+  margin-bottom:10px;
+  background:linear-gradient(45deg,#ff6a88,#ff99ac);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+p{
+  font-size:clamp(0.9rem,2vw,1rem);
+  margin-bottom:25px;
+  opacity:.8;
+}
+
+.btn{
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff3366,#ff6699);
+  color:white;
+  font-size:clamp(.9rem,2vw,1rem);
+  cursor:pointer;
+  transition:.3s;
+  box-shadow:0 5px 15px rgba(255,51,102,.4);
+}
+
+.btn:hover{
+  transform:scale(1.05);
+}
+
+.after-click-msg{
+  margin-top:20px;
+  font-size:clamp(.9rem,2vw,1rem);
+  line-height:1.7;
+  max-height:0;
+  overflow-y:auto;
+  opacity:0;
+  transition:all .7s ease;
+  padding-right:5px;
+}
+
+.after-click-msg.visible{
+  max-height:45vh;
+  opacity:1;
+}
+
+/* scrollbar */
+.after-click-msg::-webkit-scrollbar{
+  width:6px;
+}
+.after-click-msg::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,0.3);
+  border-radius:10px;
+}
+
+/* HEARTS (FIXED) */
+.heart{
+  position:absolute;
+  width:18px;
+  height:18px;
+  background:#ff4d6d;
+  transform:rotate(45deg);
+  opacity:.6;
+  animation:floatSoft linear infinite;
+  z-index:-1;
+}
+
+.heart::before,
+.heart::after{
+  content:"";
+  position:absolute;
+  width:18px;
+  height:18px;
+  background:#ff4d6d;
+  border-radius:50%;
+}
+
+.heart::before{
+  top:-9px;
+  left:0;
+}
+
+.heart::after{
+  top:0;
+  left:9px;
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* smooth floating (no line start) */
+@keyframes floatSoft{
+  0%{
+    transform:translateY(0) rotate(45deg);
+    opacity:0.6;
+  }
+  100%{
+    transform:translateY(-150px) rotate(45deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Missu RHEA MAE 💗</h1>
+  <p>From: DELULU</p>
+
+  <button class="btn" id="reconnectBtn">i click ni 💗</button>
+
+  <div class="after-click-msg" id="clickMsg">
+    Nakoy daghan i sulti piro wako kablo aha ko magsugod kay ambut naa jud kay gamay da HAHAHHA
+    well to start this message, I just wanna say that I really miss you and I hope you are doing well.
+    I just want to let you know na you are not alone okay.
+    You are chosen, you are seen.
+    Always remember when the world turns around you nakay LORD og DELULU nga naa pirmi nimo.
+    Now kay mo skwela naman kas college, I just want to say that I am really proud of you and I know you will do great things.
+    I hope you will have a wonderful college life and I wish you all the best in your studies and future endeavors.
+    Always remember that you are loved and appreciated by many people, including me.
+    Mag amping pirmi kay mag racing pabaya ta nya mag travel around the world someday HAHAHA.
+  </div>
+</div>
+
+<script>
+
+for(let i=0;i<35;i++){
+  const heart=document.createElement("div");
+  heart.className="heart";
+
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.top=Math.random()*100+"vh"; 
+
+  heart.style.animationDuration=(4+Math.random()*5)+"s";
+  heart.style.animationDelay=Math.random()*5+"s";
+
+  document.body.appendChild(heart);
+}
+
+const btn=document.getElementById("reconnectBtn");
+const msg=document.getElementById("clickMsg");
+
+btn.addEventListener("click",()=>{
+  msg.classList.add("visible");
+  btn.innerText="Already clicked 💖";
+});
+</script>
+
+</body>
+</html>
